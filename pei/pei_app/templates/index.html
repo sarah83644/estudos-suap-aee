@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+{ % extends 'base.html' %}
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUAP-AEE</title>
+    <style>
+        body {
+            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background-color: #34bb5e;
+        }
+    </style>
+</head>
+<body>
+    {% block content %}
+        <h1>Bem-vindo ao SUAP-AEE</h1>
+        <p>Este é o sistema de gerenciamento de Plano Educacionais para o SUAP-AEE.</p>
+
+        <a href="{% url 'criar_pei' %}">Criar novo PEI</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>Estudante</th>
+                    <th>Status</th>
+                    <th>Versão</th>
+                    <th>Data de criações</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in peis %}
+                <tr>
+                    <td>{{ p.estudante.matricula }}</td>
+                    <td>{{ p.estudante.status }}</td>
+                    <td>{{ p.estudante.versao }}</td>
+                    <td>{{ p.estudante.data_criacao }}</td>
+                    <td>
+                        URLS AQUI!!!
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endblock %}
+</body>
+</html>
